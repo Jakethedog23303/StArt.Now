@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StArt Now</title>
+<style>
+:root{--bg:#0f172a;--panel:#1e293b;--soft:#334155;--text:#f8fafc;--muted:#cbd5e1;--accent:#38bdf8;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top,#1e3a5f,#0f172a 60%);color:var(--text);min-height:100vh}.wrap{max-width:980px;margin:auto;padding:22px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}h1{margin:0;font-size:clamp(32px,6vw,58px);letter-spacing:-1px}.tag{color:var(--accent)}.sub,.mini{color:var(--muted)}.card{background:rgba(30,41,59,.92);border:1px solid rgba(255,255,255,.09);border-radius:26px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.grid{display:grid;grid-template-columns:1fr .95fr;gap:18px}@media(max-width:800px){.grid{grid-template-columns:1fr}header{display:block}}.stage{min-height:360px;border-radius:22px;background:linear-gradient(135deg,#e2e8f0,#f8fafc);color:#0f172a;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.stage svg{width:100%;height:240px;max-width:520px}.strokeTitle{font-size:38px;font-weight:950;margin:10px 0}.type{display:inline-block;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);padding:7px 11px;border-radius:999px;font-weight:900;font-size:13px}.repBox{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:18px 0}.rep{height:34px;border-radius:10px;background:#0f172a;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:900;cursor:pointer}.rep.done{background:var(--good);color:#052e16}.prompt{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:15px;margin:11px 0}.prompt b{color:#bae6fd}.big{font-size:20px;line-height:1.4}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button,input,textarea,select{font:inherit}button{border:0;border-radius:14px;padding:12px 15px;font-weight:850;cursor:pointer;background:var(--accent);color:#082f49}button.secondary{background:var(--soft);color:var(--text)}button.good{background:var(--good);color:#052e16}button.warn{background:var(--warn);color:#451a03}button.bad{background:var(--bad);color:white}.meter{height:12px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:14px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#bae6fd);transition:.2s}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{background:#0f172a;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:13px}.add{display:none;margin-top:18px}.add.show{display:block}label{display:block;margin-top:11px;color:var(--muted);font-size:14px}input,textarea,select{width:100%;background:#0f172a;color:var(--text);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;margin-top:5px}textarea{min-height:70px}.footer{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}.timer{font-size:46px;font-weight:950;letter-spacing:-1px;margin:6px 0}.tiny{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1><span class="tag">StArt Now</span></h1><div class="sub">Practise art like guitar chords: one tiny motion, ten reps, then use it.</div></div>
+  <div class="mini" id="stats">0 stroke orbits</div>
+</header>
+
+<div class="grid">
+  <section class="card">
+    <div class="stage">
+      <div>
+        <span class="type" id="type"></span>
+        <div class="strokeTitle" id="name"></div>
+        <div id="demo"></div>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="meter"><div class="bar" id="bar"></div></div>
+    <div class="controls">
+      <button onclick="markRep()">Add rep</button>
+      <button class="good" onclick="completeOrbit()">Complete stroke orbit</button>
+      <button class="secondary" onclick="nextStroke()">New stroke</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Today's loop</h2>
+    <div class="prompt"><b>1. Copy the motion</b><div class="big" id="instruction"></div></div>
+    <div class="repBox" id="reps"></div>
+    <div class="prompt"><b>2. Tiny variation</b><div id="variation"></div></div>
+    <div class="prompt"><b>3. Apply it to reality</b><div id="apply"></div></div>
+    <div class="timer" id="timer">01:00</div>
+    <div class="controls">
+      <button class="warn" onclick="startTimer()">1 min sprint</button>
+      <button class="secondary" onclick="resetReps()">Reset reps</button>
+      <button class="secondary" onclick="toggleAdd()">Add custom stroke</button>
+    </div>
+  </section>
+</div>
+
+<section class="card add" id="addBox">
+  <h2>Add your own art chord</h2>
+  <label>Name<input id="newName" placeholder="e.g. Zig-zag fold"></label>
+  <label>Type<select id="newType"><option>Line</option><option>Curve</option><option>Pressure</option><option>Shape</option><option>Shading</option><option>Brush</option><option>Texture</option></select></label>
+  <label>How to practise it<textarea id="newInstruction" placeholder="Draw 10 small zig-zags from left to right."></textarea></label>
+  <label>Tiny variation<textarea id="newVariation" placeholder="Make every other zig-zag taller."></textarea></label>
+  <label>Apply to<textarea id="newApply" placeholder="mountains, fabric folds, lightning, hair texture"></textarea></label>
+  <button onclick="saveCustom()">Save custom stroke</button>
+</section>
+
+<div class="footer">Loop: Motion → 10 reps → variation → real object. Never draw the mountain. Draw the next stroke.</div>
+</div>
+
+<script>
+const starter=[
+{name:'Straight Line',type:'Line',tags:['control','edges','perspective'],instruction:'Draw 10 straight lines from your shoulder, not your wrist. Slow first, then quicker.',variation:'Make 5 vertical, 5 horizontal, then 5 diagonal.',apply:'Use it for boxes, buildings, tables, swords, books, and perspective guides.',demo:'line'},
+{name:'C-Curve',type:'Curve',tags:['flow','organic forms','gesture'],instruction:'Draw 10 smooth C-curves. Keep the motion relaxed and continuous.',variation:'Make them tiny, medium, huge. Then reverse the direction.',apply:'Use it for cheeks, clouds, leaves, hair, waves, muscles, and fabric folds.',demo:'ccurve'},
+{name:'S-Curve',type:'Curve',tags:['gesture','movement','rhythm'],instruction:'Draw 10 S-curves in one flowing motion. Do not scratch them together.',variation:'Make some lazy and some dramatic.',apply:'Use it for poses, spines, rivers, smoke, vines, hair, and flowing clothes.',demo:'scurve'},
+{name:'Light → Dark → Light',type:'Pressure',tags:['brush control','value','energy'],instruction:'Make 10 strokes that start light, press darker in the middle, then lift light again.',variation:'Try it with pencil, pen, or brush. Change speed, not just pressure.',apply:'Use it for eyelashes, grass, hair, calligraphy, feathers, and expressive contour.',demo:'pressure'},
+{name:'Hatching',type:'Shading',tags:['tone','shadow','speed'],instruction:'Draw 10 groups of parallel lines. Keep spacing even.',variation:'Make one group loose, one tight, one angled, one curved.',apply:'Use it for shadows on faces, boxes, clothing, trees, and quick sketch tone.',demo:'hatch'},
+{name:'Cross-Hatching',type:'Shading',tags:['depth','texture','value'],instruction:'Draw one set of hatching, then cross it with another angle. Repeat 10 tiny patches.',variation:'Change angle to make lighter or darker patches.',apply:'Use it for dark corners, old walls, dramatic portraits, and ink drawings.',demo:'cross'},
+{name:'Circle Ghosting',type:'Shape',tags:['forms','heads','objects'],instruction:'Hover/ghost the circle motion twice, then draw it once. Repeat 10 times.',variation:'Squash into ovals and rotate them.',apply:'Use it for heads, cups, wheels, eyes, fruit, joints, and cylinders.',demo:'circle'},
+{name:'Box Corner',type:'Shape',tags:['structure','perspective','design'],instruction:'Draw 10 simple box corners: vertical line plus two diagonal edges.',variation:'Make the box face up, down, left, and right.',apply:'Use it for rooms, furniture, buildings, robots, vehicles, and composition.',demo:'box'},
+{name:'Dry Brush Drag',type:'Brush',tags:['texture','speed','paint'],instruction:'Use little paint/water and drag the brush lightly. Make 10 broken strokes.',variation:'Press harder at the start, then let the brush run out.',apply:'Use it for stone, bark, old walls, rough fabric, grass, and weathered objects.',demo:'dry'},
+{name:'Dot Cluster',type:'Texture',tags:['patience','detail','surface'],instruction:'Make 10 small clusters of dots. Group them, do not spread them evenly everywhere.',variation:'Make one dense cluster and one fading cluster.',apply:'Use it for freckles, stars, gravel, skin texture, sand, leaves, and sparkle.',demo:'dots'}
+];
+let strokes=JSON.parse(localStorage.getItem('strokeTrainerCustom')||'null')||starter;
+let index=Number(localStorage.getItem('strokeIndex')||0), reps=0, done=Number(localStorage.getItem('strokeDone')||0), timer=null, timeLeft=60;
+function c(){return strokes[index%strokes.length]}
+function svg(kind){const common='fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"';
+ if(kind==='line')return `<svg viewBox="0 0 400 220"><path ${common} d="M70 170 L330 50"/><path ${common} opacity=".25" d="M70 130 L330 130"/><path ${common} opacity=".25" d="M120 190 L280 30"/></svg>`;
+ if(kind==='ccurve')return `<svg viewBox="0 0 400 220"><path ${common} d="M270 40 C120 45 110 175 270 180"/><path ${common} opacity=".25" d="M220 60 C120 90 120 130 220 160"/></svg>`;
+ if(kind==='scurve')return `<svg viewBox="0 0 400 220"><path ${common} d="M250 30 C90 55 310 105 150 190"/><path ${common} opacity=".25" d="M300 40 C140 60 280 130 110 180"/></svg>`;
+ if(kind==='pressure')return `<svg viewBox="0 0 400 220"><path fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" d="M55 130 C125 55 255 55 345 130"/><path fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" opacity=".55" d="M130 85 C190 55 255 75 300 110"/></svg>`;
+ if(kind==='hatch')return `<svg viewBox="0 0 400 220">${[0,1,2,3,4,5,6,7,8].map(i=>`<path ${common} d="M${90+i*24} 170 L${130+i*24} 60"/>`).join('')}</svg>`;
+ if(kind==='cross')return `<svg viewBox="0 0 400 220">${[0,1,2,3,4,5,6].map(i=>`<path ${common} d="M${100+i*28} 170 L${140+i*28} 60"/><path ${common} opacity=".55" d="M${100+i*28} 60 L${140+i*28} 170"/>`).join('')}</svg>`;
+ if(kind==='circle')return `<svg viewBox="0 0 400 220"><circle ${common} cx="200" cy="110" r="70"/><ellipse ${common} opacity=".25" cx="200" cy="110" rx="110" ry="45"/></svg>`;
+ if(kind==='box')return `<svg viewBox="0 0 400 220"><path ${common} d="M150 70 L250 100 L250 180 L150 150 Z M150 70 L210 35 L310 65 L250 100 M250 180 L310 145 L310 65"/></svg>`;
+ if(kind==='dry')return `<svg viewBox="0 0 400 220"><path ${common} d="M55 80 C110 65 160 90 210 75"/><path ${common} opacity=".55" d="M75 115 C160 90 245 135 335 105"/><path ${common} opacity=".25" d="M80 155 C150 145 240 165 315 145"/></svg>`;
+ if(kind==='dots')return `<svg viewBox="0 0 400 220">${Array.from({length:55},(_,i)=>`<circle cx="${80+(i*37%240)}" cy="${50+(i*53%125)}" r="${2+(i%4)}" fill="#0f172a" opacity="${.3+(i%5)/8}"/>`).join('')}</svg>`;
+ return `<svg viewBox="0 0 400 220"><path ${common} d="M80 150 C150 40 250 40 320 150"/></svg>`}
+function render(){const s=c();document.getElementById('type').textContent=s.type;document.getElementById('name').textContent=s.name;document.getElementById('demo').innerHTML=svg(s.demo);document.getElementById('instruction').textContent=s.instruction;document.getElementById('variation').textContent=s.variation;document.getElementById('apply').textContent=s.apply;document.getElementById('chips').innerHTML=(s.tags||[]).map(t=>`<span class="chip">${t}</span>`).join('');document.getElementById('reps').innerHTML=Array.from({length:10},(_,i)=>`<div onclick="setRep(${i+1})" class="rep ${i<reps?'done':''}">${i+1}</div>`).join('');document.getElementById('bar').style.width=(reps*10)+'%';document.getElementById('stats').textContent=done+' stroke orbits';}
+function markRep(){if(reps<10)reps++;render()}
+function setRep(n){reps=n;render()}
+function resetReps(){reps=0;render()}
+function nextStroke(){index=(index+1)%strokes.length;reps=0;localStorage.setItem('strokeIndex',index);render()}
+function completeOrbit(){if(reps<10)reps=10;done++;localStorage.setItem('strokeDone',done);setTimeout(nextStroke,250);render()}
+function toggleAdd(){document.getElementById('addBox').classList.toggle('show')}
+function saveCustom(){const n={name:newName.value||'Custom Stroke',type:newType.value,tags:['custom','art chord'],instruction:newInstruction.value||'Repeat this motion 10 times.',variation:newVariation.value||'Change size, speed, or pressure.',apply:newApply.value||'Apply it to one real object.',demo:'custom'};strokes.push(n);localStorage.setItem('strokeTrainerCustom',JSON.stringify(strokes));index=strokes.length-1;reps=0;render();toggleAdd()}
+function startTimer(){clearInterval(timer);timeLeft=60;tick();timer=setInterval(()=>{timeLeft--;tick();if(timeLeft<=0)clearInterval(timer)},1000)}
+function tick(){const m=String(Math.floor(timeLeft/60)).padStart(2,'0'),s=String(timeLeft%60).padStart(2,'0');document.getElementById('timer').textContent=m+':'+s}
+render();
+</script>
+</body>
+</html>
